@@ -1,5 +1,7 @@
 # Business dashboard
 
+> **Status:** this is the earlier copy (package `dashboard-shell`, last changed Aug 2, 2026). Work continued in [`Dashboards-users-`](https://github.com/CultureReset/Dashboards-users-), which added the Store, My Ghost, Automations, Calendar and Paperclip tabs and moved every read and write behind `gcr-api-clean`. This README describes the code in this repo as it stands.
+
 Every business gets sections built from its own data. Nothing is hardcoded per
 business or per industry.
 
@@ -71,7 +73,7 @@ already be a real table name, so a table added tomorrow still works untouched.
 | `schemaDiscovery.js` | Reads the live PostgREST OpenAPI spec every load. Finds every table with an `entity_slug` column, and each table's columns — which is how edit forms build themselves. |
 | `entityTables.js` | Sweeps those tables for one slug. Tries the `entity_sections` RPC first (one call); falls back to 12-at-a-time streaming requests when it isn't installed. |
 | `discoverSections.js` | Turns raw results into sections. Merges the API payload with the swept tables, labels and icons them. |
-| `sectionCatalog.js` | The other half — everything the business *could* add but isn't using yet. Holds back internal tables (AI indexes, bookings, customer records, access control, backups). |
+| `sectionCatalog.js` | The other half — everything the business *could* add but isn't using yet. Holds back internal tables (AI indexes, bookings, customer records, access control, backups). Since the last commit, platform machinery is hidden from the section list too, not only from Add. |
 | `tableMap.js` | API payload key ↔ real table name. |
 | `gcrApi.js` | The three gcr-api-clean calls: entity, search, claim. |
 | `writeEntityData.js` | **Every write goes through here.** Forces the business's own slug onto inserts; filters updates and deletes by slug as well as row id. |
